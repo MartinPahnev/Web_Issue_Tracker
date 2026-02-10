@@ -1,0 +1,995 @@
+:root {
+    --color-primary: #3b82f6;
+    --color-primary-light: #7986CB;
+    --color-primary-dark: #303F9F;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --color-secondary: #2196F3; /* Used for 'Open' status */
+    --color-blocked: #9E9E9E; /* Color for 'Blocked' status */
+    --color-closed: #616161; /* Color for 'Closed' status */
+    --color-light: #F5F7FA;
+    --color-dark: #272D3B;
+    --color-gray: #f3f4f6;
+    --color-text: #1f2937;
+    --color-text-light: #6b7280;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+    --border-radius: 6px; 
+    --transition: all 0.2s ease-in-out;
+    --status-new-color: #3b82f6;
+    --status-in-progress-color: #8b5cf6;
+    --status-resolved-color: #10b981;
+    --status-closed-color: #6b7280;
+    --primary-color: #0052cc;
+    --primary-dark-color: #0747a6;
+    --text-primary: #172b4d;
+    --text-secondary: #5e6c84;
+    --border-color: #dfe1e6;
+    --background-light: #f4f5f7;
+    --hover-color: #f4f5f7;
+    --error-color: #de350b;
+    --error-bg: #ffebe6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f9fafb;
+    color: var(--color-text);
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.container.ticket-page {
+    max-width: 900px; 
+    margin: 20px auto;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    border: 1px solid #e5e7eb;
+    overflow: hidden; 
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--color-gray);
+    background-color: #f9fafb; 
+}
+
+.ticket-id {
+    font-size: 1rem; 
+    font-weight: 600;
+    color: var(--color-text-light);
+}
+
+.ticket-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Button styles */
+.btn {
+    padding: 8px 14px;
+    border-radius: var(--border-radius);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent; 
+    display: inline-flex; 
+    align-items: center;
+    gap: 6px;
+    line-height: 1.4; 
+    white-space: nowrap; 
+}
+.btn svg { 
+    width: 14px;
+    height: 14px;
+}
+.btn-secondary {
+    background-color: white;
+    color: var(--color-text);
+    border-color: #d1d5db; 
+}
+.btn-secondary:hover {
+    background-color: #f3f4f6; 
+}
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+.btn-success {
+    background-color: var(--color-success);
+    color: white;
+    border-color: var(--color-success);
+}
+.btn-success:hover {
+    background-color: #388E3C;
+    border-color: #388E3C;
+}
+.btn-danger {
+    background-color: var(--color-danger);
+    color: white;
+    border-color: var(--color-danger);
+}
+.btn-danger:hover {
+    background-color: #d32f2f;
+    border-color: #d32f2f;
+}
+.btn:disabled { 
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #e5e7eb; 
+    border-color: #d1d5db;
+    color: #9ca3af; 
+}
+.btn-secondary:disabled:hover { 
+    background-color: white;
+}
+.btn-primary:disabled, .btn-success:disabled, .btn-danger:disabled {
+     background-color: #9ca3af; /* Darker gray for primary/colored buttons when disabled */
+     border-color: #9ca3af;
+     color: white;
+}
+
+
+.ticket-body {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px; 
+    padding: 24px;
+}
+
+.ticket-main-content {
+    
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+
+.ticket-sidebar {
+  
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+    background-color: #f9fafb; 
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 1px solid #e5e7eb;
+}
+
+
+.detail-group {
+    margin-bottom: 1.5rem;
+}
+.detail-group:last-child {
+    margin-bottom: 0;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+
+.project-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.project-header {
+    margin-bottom: 1.5rem;
+}
+
+.project-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-text);
+    text-align: center;
+    margin: 0;
+    padding: 0.5rem 0;
+}
+
+.project-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1rem 0;
+    padding: 0.5rem;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.project-meta span {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+}
+
+.project-members {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.ticket-title-display { 
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 5px; 
+}
+.description-display { 
+    color: #4b5563; 
+}
+
+
+.readonly-details {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #e5e7eb;
+}
+.readonly-details h4 {
+    margin-bottom: 10px;
+}
+.readonly-details p {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-bottom: 4px;
+}
+.readonly-details strong {
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+/* Form element styling */
+.form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--border-radius);
+    border: 1px solid #d1d5db;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    background-color: white;
+    color: var(--color-text);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    outline: none;
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.2);
+}
+.form-textarea {
+    min-height: 80px;
+    resize: vertical;
+    font: inherit;
+    line-height: 1.5;
+}
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    padding-right: 35px; 
+}
+
+
+.validation-error {
+    color: var(--color-danger);
+    font-size: 0.8rem;
+    margin-top: 5px; 
+    display: block; 
+}
+
+.form-input.is-invalid,
+.form-textarea.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 1px rgba(244, 67, 54, 0.4); 
+}
+.form-input.is-invalid:focus,
+.form-textarea.is-invalid:focus,
+.form-select.is-invalid:focus {
+     border-color: var(--color-danger); 
+     box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.3); 
+}
+
+
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.status-badge.new {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--status-new-color);
+}
+
+.status-badge.in-progress {
+    background-color: rgba(139, 92, 246, 0.1);
+    color: var(--status-in-progress-color);
+}
+
+.status-badge.resolved {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--status-resolved-color);
+}
+
+.status-badge.closed {
+    background-color: rgba(107, 114, 128, 0.1);
+    color: var(--status-closed-color);
+}
+
+/* Priority Indicator */
+.priority-indicator { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--border-radius);
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+}
+
+.priority-dots {
+    display: flex;
+    gap: 3px;
+}
+
+.priority-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #e5e7eb;
+}
+
+/* Low priority - only first dot filled */
+.priority-indicator.low .priority-dot:nth-child(1) {
+    background-color: var(--color-success);
+}
+
+/* Medium priority - first two dots filled */
+.priority-indicator.medium .priority-dot:nth-child(1),
+.priority-indicator.medium .priority-dot:nth-child(2) {
+    background-color: var(--color-warning);
+}
+
+/* High priority - all dots filled */
+.priority-indicator.high .priority-dot:nth-child(1),
+.priority-indicator.high .priority-dot:nth-child(2),
+.priority-indicator.high .priority-dot:nth-child(3) {
+    background-color: var(--color-danger);
+}
+
+.priority-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+    text-transform: capitalize;
+}
+
+/* Tags */
+.ticket-tags-container { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+    margin-top: 12px;
+}
+
+.ticket-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    background-color: var(--tag-bg);
+    color: var(--tag-color);
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.ticket-tag:hover {
+    background-color: var(--hover-color);
+}
+
+.ticket-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    background-color: var(--tag-bg);
+    color: var(--tag-color);
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.tag:hover {
+    background-color: #e1e4ea;
+    transform: translateY(-1px);
+}
+
+/* Add some color variations for tags */
+.tag:nth-child(3n+1) {
+    background-color: #E3EFFF;
+    color: #1A73E8;
+}
+
+.tag:nth-child(3n+2) {
+    background-color: #E6F4EA;
+    color: #137333;
+}
+
+.tag:nth-child(3n+3) {
+    background-color: #FCE8E6;
+    color: #D93025;
+}
+
+.ticket-tags .info-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.comments-list {
+    margin-top: 10px;
+    max-height: 300px; 
+    overflow-y: auto;
+    padding-right: 10px;
+    border-top: 1px solid var(--color-gray);
+    padding-top: 15px;
+}
+.comment-item {
+    background-color: #f9fafb; 
+    padding: 10px 12px;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    border: 1px solid #e5e7eb;
+}
+.comment-author {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+}
+.comment-text {
+    margin-top: 4px;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    white-space: pre-wrap; 
+}
+.comment-date {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+}
+.add-comment-section {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: var(--color-gray);
+    border-radius: var(--border-radius);
+}
+
+.add-comment-button {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.add-comment-button:hover {
+    background-color: #2563eb;
+}
+
+.add-comment-button:disabled {
+    background-color: var(--color-text-light);
+    cursor: not-allowed;
+}
+
+.form-textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.form-textarea.error {
+    border-color: var(--color-danger);
+}
+
+.attachments-edit-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px; 
+    max-height: 150px; 
+    overflow-y: auto; 
+    border: 1px solid #e5e7eb; 
+    border-radius: var(--border-radius);
+    padding: 10px;
+    background-color: #f9fafb; 
+}
+
+.attachment-edit-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0; 
+    font-size: 0.9rem;
+    border-bottom: 1px solid #eee; 
+}
+.attachment-edit-item:last-child {
+    border-bottom: none; 
+}
+.attachment-edit-item span {
+ 
+    word-break: break-all; 
+    padding-right: 10px; 
+}
+
+.btn-remove-attachment {
+    background: none;
+    border: none;
+    color: var(--color-danger);
+    font-size: 1.2rem; 
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 5px; 
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+.btn-remove-attachment:hover {
+    color: #a01c1c; 
+}
+
+
+.btn-add-attachment {
+    width: 100%; 
+    margin-top: 10px; 
+    justify-content: center; 
+}
+
+
+
+.attachments-list {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.attachment-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem;
+    background-color: var(--color-gray);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+}
+.attachment-item::before { 
+    content: '📄'; 
+    margin-right: 5px;
+    opacity: 0.7;
+}
+
+.remove-attachment {
+    background: none;
+    border: none;
+    color: var(--color-danger);
+    cursor: pointer;
+    font-size: 1.25rem;
+    padding: 0 0.5rem;
+}
+
+.add-attachment-button {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: white;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.add-attachment-button:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.text-muted {
+    color: var(--color-text-light) !important;
+    font-size: 0.85rem;
+}
+
+/* Responsive adjustments  */
+@media (max-width: 768px) {
+    .ticket-body {
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+    .ticket-sidebar {
+        background-color: transparent; 
+        padding: 0;
+        border: none;
+    }
+}
+
+.ticket-details {
+    padding: 24px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.ticket-details.loading,
+.ticket-details.error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+.loading-spinner {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.loading-spinner::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.error-message {
+    text-align: center;
+    color: var(--error-color);
+    padding: 20px;
+}
+
+.error-message h3 {
+    margin-bottom: 10px;
+}
+
+.retry-button,
+.back-button {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.retry-button:hover,
+.back-button:hover {
+    background-color: var(--primary-dark-color);
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--background-light);
+    color: var(--text-secondary);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.back-button:hover {
+    background: var(--hover-color);
+    color: var(--text-primary);
+}
+
+.ticket-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.edit-button,
+.delete-button,
+.save-button,
+.cancel-btn {
+    padding: 8px 16px;
+    border: black;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.edit-button {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.edit-button:hover {
+    background-color: var(--primary-dark-color);
+}
+
+.delete-button {
+    padding: 8px 16px;
+    background: white;
+    color: var(--error);
+    border: 1px solid #000000;
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    height: 42px;
+    min-width: 80px;
+}
+
+.delete-button:hover {
+    background: #f9fafb;
+    border-color: #000000;
+}
+
+.save-button {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.save-button:hover {
+    background-color: var(--primary-dark-color);
+}
+
+.cancel-btn {
+    padding: 8px 16px;
+    background-color: white;
+    color: var(--text-secondary);
+    border: 1px solid #4B5563;
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    height: 36px;
+    min-width: 80px;
+}
+
+.cancel-btn:hover {
+    background-color: #f9fafb;
+    border-color: #1F2937;
+}
+
+.cancel-btn:disabled {
+    background-color: #f3f4f6;
+    border-color: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.edit-button:disabled,
+.delete-button:disabled,
+.save-button:disabled,
+.cancel-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.error-banner {
+    background-color: var(--error-bg);
+    color: var(--error-color);
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.ticket-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+.ticket-main {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ticket-title {
+    margin-bottom: 20px;
+}
+
+.ticket-title h1 {
+    margin: 0 0 12px 0;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+}
+
+.ticket-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ticket-id {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.ticket-description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.ticket-info {
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+
+.info-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.info-item {
+    flex: 1;
+}
+
+.info-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.info-value {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.ticket-tags {
+    margin-top: 16px;
+}
+
+
+.comments-section {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.comments-section h3 {
+    margin: 0 0 16px 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.add-comment {
+    margin-bottom: 20px;
+}
+
+.add-comment textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    resize: vertical;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+.add-comment textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.add-comment textarea.error {
+    border-color: var(--error-color);
+}
+
+.add-comment button {
+    padding: 8px 16px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    width: auto;
+    min-width: 120px;
+}
+
+.add-comment button:hover:not(:disabled):not(.disabled) {
+    background-color: var(--primary-dark-color);
+    transform: translateY(-1px);
+}
+
+.add-comment button:disabled,
+.add-comment button.disabled {
+    background-color: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.add-comment button:not(:disabled):not(.disabled):active {
+    transform: translateY(0);
+}

@@ -1,0 +1,193 @@
+.create-ticket {
+    padding: 24px;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.create-ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    max-width: 1800px;
+}
+
+.create-ticket-header h2 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--color-text);
+}
+
+.header-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 48px;
+    max-width: 1800px;
+}
+
+.form-main {
+    background: white;
+    border-radius: 12px;
+    padding: 48px;
+    box-shadow: var(--shadow-sm);
+    min-width: 1000px;
+}
+
+.form-sidebar {
+    background: white;
+    border-radius: 12px;
+    padding: 48px;
+    box-shadow: var(--shadow-sm);
+    min-width: 400px;
+}
+
+.form-group {
+    margin-bottom: 32px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.1);
+}
+
+.form-group select {
+    background-color: white;
+    cursor: pointer;
+}
+
+.form-group textarea {
+    min-height: 200px;
+    resize: vertical;
+}
+
+.error {
+    border-color: var(--color-danger) !important;
+}
+
+.error-message {
+    color: var(--color-danger);
+    font-size: 0.9rem;
+    margin-top: 6px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.form-actions button {
+    flex: 1;
+    min-width: 0;
+}
+
+.submit-button,
+.cancel-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.submit-button {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.submit-button:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.cancel-button {
+    background-color: #e5e7eb;
+    color: #4b5563;
+}
+
+.cancel-button:hover {
+    background-color: #d1d5db;
+}
+
+.cancel-btn {
+    padding: 8px 16px;
+    background: white;
+    color: var(--text-secondary);
+    border: 1px solid #4B5563;
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    height: 42px;
+    min-width: 80px;
+}
+
+.cancel-btn:hover {
+    background-color: #f9fafb;
+    border-color: #1F2937;
+}
+
+.cancel-btn:disabled {
+    background-color: #f3f4f6;
+    border-color: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1800px) {
+    .create-ticket,
+    .create-ticket-header,
+    .form-grid {
+        max-width: 100%;
+    }
+    
+    .form-main {
+        min-width: auto;
+    }
+    
+    .form-sidebar {
+        min-width: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .create-ticket {
+        padding: 24px;
+    }
+    
+    .form-main,
+    .form-sidebar {
+        padding: 32px;
+    }
+} 
